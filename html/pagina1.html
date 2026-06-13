@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../css/estilo.css">
+<title>Magos web</title>
+</head>
+<body>
+        <header class="cab1"id="inicio" >
+            <img src="../cosas/IMG-20230517-WA0019.jpg" >
+            <h1>Ilusionistas Aprendices Máxicos</h1>
+        </header>
+        <nav class="opciones">
+                <a class="cuadro" href="#nosotros">Sobre nosotros</a>
+                <a class="cuadro" href="#servicios">Nuestros Servicios</a>
+                <a class="cuadro" href="#galeria">Galeria</a>
+                <a class="cuadro" href="#contacto">Contacto</a>
+        </nav>
+        <div class="galeria" id="nosotros" > <h1>Sobre nosotros</h1> </div>
+        <section class="bloque">
+    
+    <div class="sobreblock">
+ 
+    <div class="texto">        
+        <div class="contenedor-mensaje">
+            <div class="mensaje-antes">
+                <div class="cacho2">
+                    <h2>Aprendices máxicos</h2>
+                    <p>Risas, carcajadas y momentazos llenos de energía</p>
+                </div>
+
+            </div>
+
+            <div class="mensaje-despues">
+                <h3>¿Quieres descubrirlo?... ¡Llámanos!</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="cacho1">
+        <img class="vibracion" id="imagenAP" onclick="transformarimagen()" src="../cosas/Aprendices maxicos (1).jpg">
+    </div>
+</section>
+
+<div class="perfil">
+    <div class="imagen_cara">  
+    <img src="../cosas/WhatsApp Image 2026-01-20 at 12.59.44.jpeg">
+    </div>
+    
+    <div class="texto_perfil"> 
+    <h2>Alvart</h2>
+    <p>Alvart es un ilusionista gallego conocido por su estilo dinámico y cercano. Su magia no se limita a los trucos visuales, sino que se centra en la interacción constante con el público, utilizando el humor y la narrativa para crear lo que ellos llaman "momentazos llenos de energía".</p></div>
+</div>
+<div class="perfil">
+    <div class="imagen_cara">  
+    <img src="../cosas/1742666139021.jpg ">
+    </div>
+    
+    <div class="texto_perfil"> 
+    <h2>MagAldara</h2>
+    <p>Aldara es la parte creativa y técnica de Aprendices Máxicos. Como ilusionista, aporta la elegancia y el toque de misterio al dúo. Juntos han recorrido numerosos escenarios de Galicia, desde festivales de magia hasta eventos privados, especializándose en hacer que los más pequeños se sientan verdaderos magos por un día."</p></div>
+</div>
+<div class="ser"id="servicios" > <h1>Servicios</h1></div>
+<div class="servicios">
+<div class="evento1"><img src="../cosas/escuela (1).png">
+<p>colegios</p>
+</div>
+<div class="evento2"><img src="../cosas/icons8-cumpleaños-64.png">
+<p>Cumpleaños </p>
+</div>
+<div class="evento3"><img src="../cosas/icons8-magia-64.png">
+<p>Eventos varios</p>
+</div>
+</div>
+<div class="galeria"id="galeria"> <h1>Galeria</h1></div>
+<div class="espacio-carrusel">
+<div class="ventana-carrusel">
+    <button class="flecha izq" onclick="mover(-1)">&#10094;</button>
+    <button class="flecha der" onclick="mover(1)">&#10095;</button>
+    <div class="tira-imagenes"id="tira">
+        <img src="../cosas/IMG_2251.jpg" alt="Magia 1">
+        <img src="../cosas/IMG_2611.jpg" alt="Magia 2">
+        <img src="../cosas/IMG_2653.jpg" alt="Magia 3">
+        
+        <img src="../cosas/IMG_2737.jpg" alt="Magia 4">
+        <img src="../cosas/IMG_2958.jpg" alt="Magia 5">
+    </div>
+</div></div>
+<div>
+<div class="galeria"id="contacto"> <h1>Contacto </h1></div>
+<form class="formulario "  >
+    <div class="forma">
+    <label for="nombre">Nombre: </label><br>
+    <input type="text" id="nombre" name="nombre"><br></div>
+    <div class="forma">
+    <label for="Apellido ">Apellidos:   </label><br>
+    <input type="text" id="Apellido" name="Apellido"><br></div>
+    <div class="forma">
+    <label for="Correo ">Correo electronico:</label><br>
+    <input type="email" id="Correo" name="Correo"><br></div>
+    <div class="forma">
+    <label for="Telefono">Teléfono:   </label><br>
+    <input type="tel" id="Telefono" name="Telefono"><br></div>
+    <div class="forma">
+    <label for="Asunto" >Asunto: </label><br>
+    <select id="Asunto" name="Asunto">
+        <option value="bodas">Bodas </option>
+        <option value="Cumpleaños" >Cumpleaños   </option>
+        <option value="Eventos varios">Eventos varios</option>
+    </select><br></div>
+    <div class="forma">
+    <label for="fecha">Fecha:   </label><br>
+    <input type="date" id="fecha" name="fecha"><br></div>
+    <div class="forma">
+    <label for="asunto">Mensage:</label><br>
+    <textarea name="mensage" >Escribe aqui</textarea><br></div>
+    <div class="forma">
+    <button type="button" class="boton-enviar">Enviar  </button></div>
+</form><br>
+
+</div>
+<script src="../js/carrusel.js"></script>
+    </body>
+<footer class="pie-pagina">
+    <div class="footer-contenedor">
+        
+        <div class="columna-footer">
+            <h3>Aprendices Máxicos</h3>
+            <p>Ilusionismo y sonrisas para todo tipo de eventos en toda Galicia.</p>
+        </div>
+
+        <div class="columna-footer">
+            <h4>Navegación</h4>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Sobre nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#galeria">Galería</a></li>
+            </ul>
+        </div>
+
+        <div class="columna-footer">
+            <h4>Contacto</h4>
+            <p>📍 Vigo,Ourense Galicia</p>
+            <p>📞 <a href="tel:+34658479956" >658479956  </a></p>
+            <p>📧 <a href="mailto:info@aprendicesmaxicos.com">info@aprendicesmaxicos.com</a></p>
+        </div>
+
+        <div class="columna-footer">
+            <h4>Síguenos</h4>
+            <div class="redes-sociales">
+                <a href="https://www.instagram.com/aldara_v_a/" target="_blank">Instagram</a><br><br>
+                <a href="https://www.facebook.com/alvaritoromerovillegas" target="_blank">Facebook</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-inferior">
+        <p>&copy; 2026 Aprendices Máxicos. Todos los derechos reservados.</p>
+        <div class="legales">
+            <a href="#">Aviso Legal</a> | 
+            <a href="#">Privacidad</a>
+        </div>
+    </div>
+</footer>
+</html>

@@ -1,0 +1,542 @@
+/* --- 1. RESET Y CONFIGURACIÓN BASE --- */
+
+/* Variables de color para mantener la coherencia y facilitar cambios futuros */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&family=Poppins:wght@300;400;600&display=swap');
+
+:root{
+
+/* FONDOS */
+--fondo-body:#D6D1C8;
+--fondo-tarjetas:#8dd3ff;
+--fondo-footer:#535D75;
+
+/* CABECERA */
+--header:#C03030;
+
+/* BOTONES */
+--boton:#D93B4A;
+--boton-hover:#C92F40;
+
+/* TITULOS */
+--titulos:#000000;
+
+/* TEXTO */
+--texto:#000000;
+
+/* BORDES */
+--bordes:#D9C179;
+
+/* EFECTOS */
+--sombra:rgba(0,0,0,.35);
+--brillo:rgba(217,193,121,.35);
+
+}
+@keyframes vibrar {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-5px, 5px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(5px, 5px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0, 0); }
+}
+
+* {
+    box-sizing: border-box; /* Evita que los paddings rompan el ancho */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--fondo-body);
+    font-family: 'Poppins', sans-serif;
+    color: var(--texto);
+
+}
+
+/* --- 2. HEADER (Cabecera) --- */
+.cab1 {
+    color: #023E8A;
+    display: flex;
+    align-items: center;
+    align-content: center; 
+    gap: 35px;
+    background-color:var(--header);
+    color:var(--texto);
+    text-transform: uppercase;
+   
+}
+
+.cab1 h1{
+    font-family:'Cinzel', serif;
+    letter-spacing:2px;
+}
+
+.cab1 img{
+    width: 7%;
+    height: auto;
+    margin: 5px;
+}
+
+/* --- 3. NAVEGACIÓN (Menú) --- */
+.opciones {
+    background-color:var(--fondo-tarjetas);
+    border-bottom:3px solid var(--bordes);
+    display: flex;
+    gap: 20px;
+    justify-content:left;
+    padding: 5px;
+}
+
+.cuadro {
+    padding: 10px 15px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 20px;
+    color:var(--texto);
+    transition: 0.3s ease;
+}
+
+.cuadro:hover {
+background-color:#ffffff;
+color:#000000;
+border-radius:10px;
+}
+
+/* --- 4. SECCIÓN BLOQUE (Contenedor de Magia) --- */
+.bloque {
+    display: flex;
+    align-items: center; /* Centra la imagen con el bloque de texto */
+    background:radial-gradient(
+circle at center,
+var(--fondo-secundario),
+#0B0F17
+);    border-top:4px solid var(--cabecera-bordes);
+    align-content: center;
+    padding: 30px;
+    gap: 50px;
+    justify-content: space-around;
+}
+
+/* --- 5. IMAGEN (Cacho 1) --- */
+.cacho1 {
+    flex: 0 0 20%; /* Ocupa el 35% del ancho */
+    padding: 10px;
+    display: flex;
+    
+}
+
+.cacho1 img {
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:20px;
+    border:3px solid var(--titulos);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
+}
+.vibracion{
+    animation: vibrar 0.5s infinite;
+}   
+
+/* --- 6. EL CONTENEDOR DE TEXTO (Intercambio Dinámico) --- */
+.texto {
+    flex: 1; /* Ocupa el resto del espacio */
+    position: relative; /* Importante para que el mensaje-despues flote encima */
+    background:transparent;
+    color:var(--texto);
+    height: 350px; /* Altura fija para que el diseño no salte */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    overflow: hidden; /* Corta cualquier texto que se salga */
+}
+
+/* Envoltura para los mensajes */
+.contenedor-mensaje {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* LO QUE SE VE AL PRINCIPIO */
+.mensaje-antes {
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    text-align: center;
+    width: 100%;
+}
+
+.cacho2 {
+    font-weight: bold;
+    text-transform: uppercase;
+    color:var(--texto);
+    font-size: 30px;
+    padding: 10px;
+}
+.cacho2 h2{
+    font-size:4rem;
+    font-family:'Cinzel', serif;
+}
+
+.cacho3 {
+    background-color:var(--boton);
+    color:white;
+    
+    
+    transition:0.3s;
+    padding: 35px;
+    font-size: 25px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-top: 10px;
+}
+.cacho3:hover{
+    transform:translateY(-5px);
+}
+/* LO QUE APARECE EN EL HOVER */
+.mensaje-despues {
+    position: absolute; /* Se superpone exactamente sobre el otro */
+    opacity: 0;         /* Invisible por defecto */
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+    pointer-events: none; /* No bloquea el ratón */
+    color:var(--texto);
+}
+
+.mensaje-despues h3 {
+    font-size: 35px;
+    color: rgb(0, 0, 0);
+    font-weight: bold;
+}
+
+/* --- 7. EFECTOS HOVER (La Magia) --- */
+
+.texto:hover {
+    background: radial-gradient( circle, var(--fondo-secundario), var(--fondo-principal));
+    border-radius:20px;
+                          
+}
+
+/* Al pasar el ratón por .texto, ocultamos lo viejo */
+.texto:hover .mensaje-antes {
+    opacity: 0;
+    transform: scale(0.9); /* Se hace un pelín pequeño mientras desaparece */
+}
+
+/* Al pasar el ratón por .texto, mostramos lo nuevo */
+.texto:hover .mensaje-despues {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+.perfil{
+    width:85%;
+    margin:40px auto;
+    display: flex;
+    align-items: center;/* Alinea el texto al techo de la imagen */
+    gap: 90px;               /* Espacio entre imagen y texto */
+    background-color:var(--fondo-tarjetas);
+    border-radius:25px;
+    margin:5% 10%;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+    padding: 20px;
+
+}
+.imagen_cara{
+    flex: 0 0 150px;
+}
+.imagen_cara img{
+
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius:50%;
+    
+}
+.texto_perfil{
+    flex: 1;
+    min-width: 0;
+    text-transform: uppercase;
+}
+.texto_perfil h2{
+    color:var(--titulos);
+    font-family:'Cinzel', serif;
+    margin-bottom:15px;
+}
+.texto_perfil p{
+    margin: 7px;
+    word-wrap: break-word;    /* Rompe palabras largas si es necesario */
+    overflow-wrap: break-word; /* Estándar moderno para evitar que el texto se salga */
+    font-family: 'Almendra', sans-serif;
+}
+.galeria h1,.ser h1{
+    font-family:'Cinzel', serif;
+
+    color:var(--titulos);
+
+    font-size:3rem;
+}
+.ser{
+    text-align: center;
+    text-transform: uppercase;
+    padding: 25px;
+    
+}
+.servicios{
+    display: flex;
+    padding: 5%;
+    border-top:4px solid var(--cabecera-bordes);
+    justify-content: space-around;
+    gap:30px;
+}
+.evento1{
+    width: 100%;
+    height: auto;
+    background:var(--fondo-tarjetas);
+    border-radius:20px;
+    padding:30px;
+    transition:0.3s;
+    color: white;
+    text-transform: uppercase;
+    font-weight: bold;    
+    display: grid;
+    place-items: center;
+    
+}
+.evento1  p {
+    margin-top: 15px;
+    font-size: 20px;
+
+}
+.evento2{
+    width: 100%;
+    height: auto;
+    background:var(--fondo-tarjetas);
+    border-radius:20px;
+    padding:30px;
+    transition:0.3s;
+    color: white;
+    text-transform: uppercase;
+    font-weight: bold;   
+    display: grid;
+    place-items: center;
+
+}
+.evento2  p {
+    margin-top: 15px;
+    font-size: 20px;
+
+}
+.evento3{
+    width: 100%;
+    height: auto;
+    background:var(--fondo-tarjetas);
+    border-radius:20px;
+    padding:30px;
+    transition:0.3s;
+    color: white;
+    text-transform: uppercase;
+    font-weight: bold;    
+     display: grid;
+    place-items: center;
+    
+}
+.evento3  p {
+    margin-top: 15px;
+    font-size: 20px;
+
+}
+.evento1:hover,
+.evento2:hover,
+.evento3:hover{
+    transform:translateY(-10px);
+    box-shadow: 0 0 30px rgb(238, 236, 232);
+}
+
+.galeria{
+    text-align: center;
+    text-transform: uppercase;
+    padding: 20px;
+    margin: 20px;
+    
+}
+.ventana-carrusel {
+ width: 100%;
+    max-width: 700px;    /* El tamaño de TU imagen */
+    height: 400px;
+    margin: 10px auto;
+    overflow: hidden;    /* Esencial: recorta todo lo que no sea la imagen actual */
+    position: relative;
+    position: relative;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow: 0 0 40px rgba(0,0,0,.5);
+}
+.espacio-carrusel{
+    border-top:4px solid var(--cabecera-bordes);
+    padding: 5%;
+}
+
+.tira-imagenes {
+    display: flex;          /* Ponemos las imágenes en fila */
+    width: 500%;           /* 5 imágenes x 100% cada una */
+    transition: transform 0.5s ease-in-out;
+}
+
+.tira-imagenes img {
+ width: calc(100% / 5); /* 100% de la tira dividido entre 5 imágenes = 20% cada una */
+    height: 400px;
+    object-fit: cover;
+}
+
+/* Definimos el movimiento */
+.flecha {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    font-size: 30px;
+    padding: 15px;
+    cursor: pointer;
+    z-index: 10; /* Para que estén por encima de las fotos */
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.flecha:hover {
+    background-color: rgb(114, 114, 114); /* Tu rojo corporativo */
+}
+
+.izq { left: 10px; }
+.der { right: 10px; }
+
+.formulario{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(102,184,217,0.15);
+    border-radius:5px;
+    width:80%;
+    margin:auto;
+    padding: 5%;
+}
+.forma  label{
+flex: 0 0 150px;
+text-align: right;
+margin-right: 10px;
+color: #ffffff;
+font-weight: bold;
+}
+.forma{
+   display: flex;
+    align-items: center;    /* Alineación vertical perfecta entre texto y cuadro */
+    justify-content: flex-end; /* Empuja el contenido para que el centro sea la unión */
+    width: 100%;
+    max-width: 600px;       /* Ancho total de la fila */
+    margin-bottom: 15px;
+}
+
+.forma  input , .forma select , .forma textarea   {
+    flex: 1;                /* El input toma el resto del espacio disponible */
+    padding: 10px;
+    border-radius: 5px;
+    border:2px solid transparent;
+    transition:.3s;
+    background-color: #fff;
+}
+.forma input:focus,.forma select:focus,.forma textarea:focus{
+
+    outline:none;
+    border-color:var(--titulos);
+    box-shadow: 0 0 10px rgba(214,179,106,.4);
+}
+.forma button{
+    flex: 1;
+    padding: 10px;
+    border: 3px solid black;
+    border-radius: 5px;
+    background-color:var(--boton);
+    color:white;
+    border:2px solid var(--bordes);
+    text-transform: uppercase;
+    font-size:20px;
+}
+.forma button:hover{
+    background-color:var(--boton-hover);
+    color:var(--texto);
+    border: 2px solid white;
+}
+
+.pie-pagina {
+    background-color:var(--fondo-footer);
+    border-top:3px solid var(--bordes);
+    color: white;
+    padding: 50px 0 20px 0;
+    margin-top: 50px;
+    align-items: center;
+    align-content: center;
+}
+
+
+.footer-contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+    padding: 0 20px;
+}
+
+.columna-footer {
+    flex: 1;
+    min-width: 200px;
+}
+
+.columna-footer h3, .columna-footer h4 {
+    color: rgb(139, 29, 29);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.columna-footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+.columna-footer ul li {
+    margin-bottom: 10px;
+}
+
+.columna-footer a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.columna-footer a:hover {
+    color: rgb(187, 36, 36);
+}
+
+.footer-inferior {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    font-size: 14px;
+}
+
+.legales a {
+    font-size: 12px;
+    margin: 0 5px;
+    opacity: 0.7;
+}
